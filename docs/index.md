@@ -7,7 +7,7 @@
 ### TestCaseVerify
 
 ```cpp
-#define TestCaseVerify(run, name, condition) testing(run, name, (condition), #condition, __FILE__, __LINE__)
+#define TestCaseVerify(run, name, condition) Testing(run, name, (condition), #condition, __FILE__, __LINE__)
 ```
 
 The main point of this library, a macro for checking a test case instead of using `assert()`.

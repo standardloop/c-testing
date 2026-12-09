@@ -18,9 +18,9 @@ struct TestingResults
     u_int64_t skipped;
 };
 
-static struct TestingResults results = {.skipped = 0, .failed = 0, .passed = 0};
+static struct TestingResults RESULTS = {.skipped = 0, .failed = 0, .passed = 0};
 
-struct LoggerOptions standard_options = {.log_level = TRACE,
+struct LoggerOptions STANDARD_OPTIONS = {.log_level = TRACE,
                                          .log_type = STANDARD_FMT,
                                          .timestamp = false,
                                          .flush = true,
@@ -28,7 +28,7 @@ struct LoggerOptions standard_options = {.log_level = TRACE,
                                          .color = true,
                                          .display_level = false};
 
-struct LoggerOptions timestamp_options = {.log_level = TRACE,
+struct LoggerOptions TIMESTAMP_OPTIONS = {.log_level = TRACE,
                                           .log_type = STANDARD_FMT,
                                           .timestamp = true,
                                           .flush = true,
@@ -38,27 +38,27 @@ struct LoggerOptions timestamp_options = {.log_level = TRACE,
 
 extern void TestingInit()
 {
-    InitLogger(timestamp_options);
+    LoggerInit(TIMESTAMP_OPTIONS);
     Log(TRACE, "Starting test run.....");
-    InitLogger(standard_options);
+    LoggerInit(STANDARD_OPTIONS);
 }
 
-void testing(bool run, const char *name, bool condition, const char *expr,
-             const char *file, int line)
+extern void Testing(bool run, const char *name, bool condition,
+                    const char *expr, const char *file, int line)
 {
-    InitLogger(standard_options);
+    LoggerInit(STANDARD_OPTIONS);
     if (run)
     {
         if (!condition)
         {
-            results.failed++;
+            RESULTS.failed++;
 
             Log(ERROR, "Test: \"%s\" Failed! (%s) in %s at line %d", name, expr,
                 file, line);
         }
         else
         {
-            results.passed++;
+            RESULTS.passed++;
             // Log(DEBUG, "\"%s\" Passed! (%s) in %s at line %d", name, expr,
             // file,
             //     line);
@@ -66,7 +66,7 @@ void testing(bool run, const char *name, bool condition, const char *expr,
     }
     else
     {
-        results.skipped++;
+        RESULTS.skipped++;
         Log(WARN, "Test: \"%s\" Skipped! (%s) in %s at line %d", name, expr,
             file, line);
     }
@@ -74,17 +74,17 @@ void testing(bool run, const char *name, bool condition, const char *expr,
 
 static void testingSummary()
 {
-    InitLogger(standard_options);
+    LoggerInit(STANDARD_OPTIONS);
     Log(TRACE, "--------results--------");
-    Log(DEBUG, "passed:   %d", results.passed);
-    Log(ERROR, "failed:   %d", results.failed);
-    Log(WARN, "skipped:  %d", results.skipped);
+    Log(DEBUG, "passed:   %d", RESULTS.passed);
+    Log(ERROR, "failed:   %d", RESULTS.failed);
+    Log(WARN, "skipped:  %d", RESULTS.skipped);
     Log(TRACE, "-----------------------");
 }
 
 extern void TestingTearDown()
 {
     testingSummary();
-    InitLogger(timestamp_options);
+    LoggerInit(TIMESTAMP_OPTIONS);
     Log(TRACE, "Done!");
 }

@@ -9,8 +9,8 @@
 #include <stdbool.h>
 
 /// @cond INTERNAL
-void testing(bool run, const char *name, bool condition, const char *expr,
-             const char *file, int line);
+extern void Testing(bool run, const char *name, bool condition,
+                    const char *expr, const char *file, int line);
 /// @endcond
 
 /**
@@ -27,7 +27,7 @@ extern void TestingTearDown(void);
  * instead of using `assert()`.
  */
 #define TestCaseVerify(run, name, condition) \
-    testing(run, name, (condition), #condition, __FILE__, __LINE__)
+    Testing(run, name, (condition), #condition, __FILE__, __LINE__)
 
 /// @cond INTERNAL
 extern void TestTesting(void);
